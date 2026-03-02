@@ -1,0 +1,39 @@
+# ── Imagen del Backend (Node.js API) ─────────────────────────
+backend:
+  image:
+    repository: gcr.io/YOUR_PROJECT_ID/customers-api
+    tag: "latest"
+    pullPolicy: IfNotPresent
+  replicaCount: 2
+  port: 3001
+  resources:
+    requests: { cpu: "100m", memory: "128Mi" }
+    limits:   { cpu: "500m", memory: "256Mi" }
+  env:
+    NODE_ENV: "production"
+    PORT: "3001"
+
+# ── Imagen del Frontend (React + Nginx) ──────────────────────
+frontend:
+  image:
+    repository: gcr.io/YOUR_PROJECT_ID/customers-frontend
+    tag: "latest"
+    pullPolicy: IfNotPresent
+  replicaCount: 1
+  port: 80
+  resources:
+    requests: { cpu: "50m", memory: "64Mi" }
+    limits:   { cpu: "200m", memory: "128Mi" }
+
+# ── Ingress (exposición externa) ─────────────────────────────
+ingress:
+  enabled: true
+  className: "nginx"
+  host: "customers.example.com"
+
+# ── Auto-escalamiento ─────────────────────────────────────────
+autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPU: 70

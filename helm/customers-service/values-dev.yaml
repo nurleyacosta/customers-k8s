@@ -1,0 +1,15 @@
+backend:
+  image:
+    tag: "dev-latest"
+  replicaCount: 1
+  env:
+    NODE_ENV: "development"
+    PORT: "3001"
+
+frontend:
+  image:
+    tag: "dev-latest"
+  replicaCount: 1
+
+ingress:
+  host: "customers-dev.example.com"

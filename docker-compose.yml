@@ -1,0 +1,28 @@
+version: '3.9'
+
+# Útil para probar ambos servicios localmente antes de desplegar en K8S
+services:
+  # Backend Node.js
+  backend:
+    build: ./backend
+    container_name: customers-api
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=development
+      - PORT=3001
+    restart: unless-stopped
+
+  # Frontend React (con proxy a backend)
+  frontend:
+    build: ./frontend
+    container_name: customers-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+networks:
+  default:
+    name: customers-network

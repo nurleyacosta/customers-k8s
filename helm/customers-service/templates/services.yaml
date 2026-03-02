@@ -1,0 +1,31 @@
+# Service del Backend (API Node.js)
+apiVersion: v1
+kind: Service
+metadata:
+  name: customers-api-svc
+  labels:
+    app: customers-api
+spec:
+  type: ClusterIP
+  selector:
+    app: customers-api
+  ports:
+    - name: http
+      port: {{ .Values.backend.port }}
+      targetPort: {{ .Values.backend.port }}
+---
+# Service del Frontend (React + Nginx)
+apiVersion: v1
+kind: Service
+metadata:
+  name: customers-frontend-svc
+  labels:
+    app: customers-frontend
+spec:
+  type: ClusterIP
+  selector:
+    app: customers-frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: {{ .Values.frontend.port }}

@@ -1,0 +1,21 @@
+backend:
+  image:
+    tag: "stable"
+  replicaCount: 3
+  env:
+    NODE_ENV: "production"
+    PORT: "3001"
+
+frontend:
+  image:
+    tag: "stable"
+  replicaCount: 2
+
+ingress:
+  host: "customers.miapp.com"
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPU: 60
